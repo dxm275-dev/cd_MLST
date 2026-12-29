@@ -1,0 +1,29 @@
+High Level Pipeline for Torsten MLST:
+1st. Go to Pasteur Institute and Register for API key  (I have one saved in USB)
+GitHub - MDU-PHL/mlstdb: A Python package to update the MLST database for the mlst tool. · GitHub
+2nd. In the GWA, install the mlstdb:
+
+conda create -n mlst -c bioconda mlst
+conda activate mlst
+pip install mlstdb
+
+3rd. Connect to mlstdb with api key.
+First time login only:
+mlstdb connect --db pubmlst --api-key
+
+This will create your allele profile and give you your reference alleles such as: 
+atpA.tfa  diphtheria_3_info.json  diphtheria_3.txt  dnaE.tfa  dnaK.tfa  fusA.tfa  leuA.tfa  odhA.tfa  rpoB.tfa
+
+We will then make a full Corynebacterium_diphtheriae.fasta file with the .tfa file.  This will become our reference fasta file.
+
+2.) download shovill and generate a contigs file.  You will need the R1 and R2 trimmed fastq.gz files
+GitHub - tseemann/shovill: ⚡♠️ Assemble bacterial isolate genomes from Illumina paired-end reads · GitHub
+3.) use Torsten mlst on the contigs file to get the mlst
+GitHub - tseemann/mlst: :id: Scan contig files against PubMLST typing schemes · GitHub
+4.) summarize and format into final, usable deliverable
+5.) update Access database with the new results
+6.) make iTol Phylogenetic graph
+iTOL: My trees
+7. update NCBI BioSample and SRA with new isolate data (Password Required)
+Biosample: Submissions | BioSample | Submission Portal
+SRA: Submissions | Sequence Read Archive (SRA) | Submission Portal
